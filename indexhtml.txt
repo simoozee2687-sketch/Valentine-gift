@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Forever Valentine 💘</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background: #999;
+      color: white;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .icons span {
+      font-size: 50px;
+      margin: 20px;
+      cursor: pointer;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      margin: 30px;
+      border-radius: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">Do you love me? 💕</h1>
+
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+
+  <div id="surprise" class="hidden">
+    <h2>Happy Birthday my forever Valentine 🎉💘</h2>
+    <p>Pick your gift 🎁</p>
+
+    <div class="icons">
+      <span onclick="show('letter')">💌</span>
+      <span onclick="show('camera')">📷</span>
+      <span onclick="show('voucher')">🎟️</span>
+    </div>
+
+    <div id="letter" class="box hidden">
+      <p>You are my safe place, my best friend, my home.  
+      Loving you is my favorite thing 💖</p>
+    </div>
+
+    <div id="camera" class="box hidden">
+      <p>Our memories live here 📸</p>
+      <p>(You’ll add your pictures here)</p>
+    </div>
+
+    <div id="voucher" class="box hidden">
+      <p>🎟️ UNLIMITED LOVE VOUCHERS 🎟️</p>
+      <ul>
+        <li>Unlimited kisses, hugs & sex (no expiry)</li>
+        <li>Unlimited +1 voucher</li>
+        <li>Sony PlayStation Store voucher 🎮</li>
+      </ul>
+    </div>
+  </div>
+
+<script>
+  let yesSize = 18;
+
+  document.getElementById("yesBtn").onclick = () => {
+    yesSize += 5;
+    document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+    document.getElementById("question").innerText = "Say yes already 😌";
+    document.getElementById("surprise").classList.remove("hidden");
+  };
+
+  document.getElementById("noBtn").onmouseover = () => {
+    document.getElementById("noBtn").style.left =
+      Math.random() * (window.innerWidth - 100) + "px";
+    document.getElementById("noBtn").style.top =
+      Math.random() * (window.innerHeight - 50) + "px";
+  };
+
+  function show(id) {
+    document.querySelectorAll('.box').forEach(box => box.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
